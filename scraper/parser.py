@@ -54,9 +54,7 @@ def extraire_livres(html, url_page):
         titre = titre_element.get("title", "").strip()
 
         prix_texte = prix_element.get_text(strip=True)
-
-        print("PRIX BRUT :", repr(prix_texte))
-
+        
         prix_nettoye = re.sub(r"[^\d.,-]", "", prix_texte)
         prix_nettoye = prix_nettoye.replace(",", ".")
 
